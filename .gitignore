@@ -1,0 +1,14 @@
+# This PC's WoW location (read by the package-test-build skill)
+local-settings.json
+
+# Output folder of the BigWigs packager
+.release/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Windows and editor clutter
+Thumbs.db
+desktop.ini
+.vscode/
+__pycache__/

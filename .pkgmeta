@@ -1,0 +1,8 @@
+package-as: MyPlates
+
+# Only the add-on goes in the package; project notes stay out.
+# (The packager already skips dotfiles such as .claude/ and .github/.)
+ignore:
+    - README.md
+    - plan.MD
+    - CLAUDE.md
