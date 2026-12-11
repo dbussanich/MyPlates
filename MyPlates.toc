@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: MyPlates
+## Notes: Recolors the health bars on the default nameplates (enemy, neutral, friendly). Keeps everything else as Blizzard draws it. /myplates opens the options.
+## Author: noragedave
+## Version: @project-version@
+## SavedVariables: MyPlatesDB
+## Category: Interface Enhancements
+
+Colors.lua
+MyPlates.lua
+Options.lua
