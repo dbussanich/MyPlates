@@ -137,7 +137,7 @@ local function ToggleFlyout(row)
     end
     flyout.reset.label:SetText("Reset to default (" .. ns.CategoryByKey(row.key).default.name .. ")")
     flyout:ClearAllPoints()
-    flyout:SetPoint("TOPLEFT", row.swatchButton, "TOPRIGHT", 8, 0)
+    flyout:SetPoint("TOPLEFT", row, "TOPRIGHT", 8, 0)
     flyout:Show()
 end
 
@@ -149,6 +149,7 @@ function ns.UpdateOptions()
         row.fill:SetColorTexture(c.r, c.g, c.b)
         row.label:SetTextColor(c.r, c.g, c.b)
         row.colorName:SetText(c.name or "Custom")
+        row.flatCheck:SetChecked(ns.GetFlatTexture(key))
     end
 end
 
@@ -164,12 +165,16 @@ function ns.CreateOptions()
     sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -6)
     sub:SetWidth(520)
     sub:SetJustifyH("LEFT")
-    sub:SetText("Click a color square to pick a color. Tapped mobs and class-colored players keep their usual colors.")
+    sub:SetText("Click a color square to pick a color. Flat texture swaps the shaded bar for a plain, evenly lit one, so the color shows at full brightness. Tapped mobs and class-colored players keep their usual look.")
+
+    local flatHeader = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+    flatHeader:SetPoint("TOP", sub, "BOTTOMLEFT", 20 + 400, -8)
+    flatHeader:SetText("Flat texture")
 
     for i, cat in ipairs(ns.CATEGORIES) do
         local row = CreateFrame("Frame", nil, panel)
-        row:SetSize(300, ROW_H)
-        row:SetPoint("TOPLEFT", sub, "BOTTOMLEFT", 20, -12 - (i - 1) * ROW_H)
+        row:SetSize(430, ROW_H)
+        row:SetPoint("TOPLEFT", sub, "BOTTOMLEFT", 20, -24 - (i - 1) * ROW_H)
         row.key = cat.key
 
         row.label = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
@@ -178,7 +183,7 @@ function ns.CreateOptions()
 
         local button = CreateFrame("Button", nil, row)
         button:SetSize(SWATCH + 4, SWATCH + 4)
-        button:SetPoint("LEFT", 230, 0)
+        button:SetPoint("LEFT", 320, 0)
         local border, fill = MakeSwatch(button, SWATCH)
         border:SetPoint("CENTER")
         row.fill = fill
@@ -196,6 +201,18 @@ function ns.CreateOptions()
         row.colorName = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
         row.colorName:SetPoint("RIGHT", button, "LEFT", -8, 0)
         row.colorName:SetTextColor(0.8, 0.8, 0.8)
+
+        row.flatCheck = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
+        row.flatCheck:SetSize(26, 26)
+        row.flatCheck:SetPoint("CENTER", row, "LEFT", 400, 0)
+        row.flatCheck:SetScript("OnClick", function(self) ns.SetFlatTexture(cat.key, self:GetChecked()) end)
+        row.flatCheck:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText("Flat texture: " .. cat.label)
+            GameTooltip:AddLine("Plain, evenly lit health bar instead of the shaded one.", 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        row.flatCheck:SetScript("OnLeave", GameTooltip_Hide)
 
         rows[cat.key] = row
     end
